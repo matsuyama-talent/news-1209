@@ -231,6 +231,54 @@ body::before {
 .container > a img {
   border: 2px solid #d9b65c;
 }
+
+/* White Christmas — background and readability only */
+body {
+  background-color: #edf5fc;
+  background-image:
+    radial-gradient(ellipse at 12% 5%, rgba(255,255,255,.98) 0%, transparent 42%),
+    radial-gradient(ellipse at 90% 30%, rgba(171,205,234,.38) 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 78%, rgba(197,217,235,.5) 0%, transparent 42%),
+    linear-gradient(155deg,#ffffff 0%,#e8f2fb 36%,#fdfefe 70%,#dce9f5 100%);
+  min-height: 100vh;
+}
+body::before {
+  position: fixed;
+  height: 100%;
+  background-image:
+    radial-gradient(circle at 20px 30px,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 70px 90px,rgba(148,182,214,.65) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 120px 40px,#fff 0 4px,transparent 5px),
+    radial-gradient(circle at 170px 130px,rgba(161,192,220,.6) 0 2px,transparent 3px);
+  background-size: 200px 200px;
+  opacity: .85;
+  animation: whiteChristmasSnow 22s linear infinite;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 20%,rgba(255,255,255,.95) 0 2px,transparent 9px),
+    radial-gradient(circle at 82% 65%,rgba(255,255,255,.9) 0 3px,transparent 12px),
+    radial-gradient(circle at 45% 85%,rgba(255,255,255,.9) 0 2px,transparent 8px);
+  background-size: 260px 330px;
+  opacity: .65;
+}
+.container { z-index: 1; }
+.heading, .swipe {
+  color: #304b68;
+  text-shadow: 0 1px 3px #fff;
+}
+@keyframes whiteChristmasSnow {
+  from { background-position: 0 0; }
+  to { background-position: 200px 600px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
 </style>
 </head>
 
